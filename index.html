@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuVerify — AI-Based Fake Document Detection &amp; Verification System</title>
+  <meta
+    name="description"
+    content="College mini-project prototype for automated document OCR extraction, Error Level Analysis (ELA), and tampering indicator screening using HTML, CSS, and Vanilla JavaScript."
+  />
+  <meta property="og:title" content="DocuVerify — AI-Based Fake Document Detection System" />
+  <meta
+    property="og:description"
+    content="Automated OCR, Error Level Analysis, and structural document verification prototype."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Data & OCR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Free Client-Side Libraries via CDN: Tesseract.js (OCR) and PDF.js (PDF Rendering) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <!-- Main Application Script -->
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <!-- =========================================================
+       TOP NAVIGATION BAR (3-Zone Header)
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Zone 1: Brand Wordmark -->
+      <a href="#home" class="brand-link" aria-label="DocuVerify Home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2L4 5.5v6c0 5.2 3.4 9.9 8 11.5 4.6-1.6 8-6.3 8-11.5v-6L12 2z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <span class="brand-name">DocuVerify</span>
+      </a>
+
+      <!-- Zone 2: Navigation Links -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#verify" class="nav-link">Verify Document</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Zone 3: Single Primary Action + Mobile Menu Button -->
+      <div class="header-actions">
+        <a href="#verify" class="btn btn-primary header-cta">Verify Now</a>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#verify" class="mobile-nav-link">Verify Document</a>
+      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+      <a href="#dashboard" class="mobile-nav-link">Dashboard</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: HOME / HERO
+         ========================================================= -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Title, Purpose & Actions -->
+          <div class="hero-copy">
+            <p class="eyebrow-text">Computer Science Mini-Project · Automated Document Forensics</p>
+            <h1 class="hero-title">AI-Based Fake Document Detection &amp; Verification System</h1>
+            <p class="hero-subtitle">
+              Upload identity cards, academic marksheets, or PDFs to extract text via OCR,
+              run pixel-level Error Level Analysis (ELA), check structural formatting rules,
+              and screen for indicators of digital tampering right in your browser.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#verify" class="btn btn-primary btn-lg">Start Document Verification</a>
+              <button type="button" id="heroSampleBtn" class="btn btn-secondary btn-lg">
+                Try Built-In Sample
+              </button>
+            </div>
+
+            <!-- Academic Prototype Disclaimer -->
+            <div class="disclaimer-box" role="note">
+              <svg class="disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p>
+                <strong>Academic Prototype Notice:</strong> This is a college-level screening prototype,
+                not an official government verification portal. Results are automated heuristic indicators
+                and cannot establish legal authenticity with certainty.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Inspection Architecture Diagram Card -->
+          <div class="hero-visual-card">
+            <div class="hero-visual-header">
+              <span class="hero-visual-title">Multi-Layer Screening Pipeline</span>
+              <span class="hero-visual-meta">Client-Side · Zero Server Upload</span>
+            </div>
+
+            <div class="pipeline-list">
+              <div class="pipeline-item">
+                <div class="pipeline-step-num">01</div>
+                <div>
+                  <h3>OCR Text &amp; Layout Extraction</h3>
+                  <p>Reads printed fields, bounding boxes, and line heights using Tesseract.js.</p>
+                </div>
+              </div>
+              <div class="pipeline-item">
+                <div class="pipeline-step-num">02</div>
+                <div>
+                  <h3>Error Level Analysis (ELA)</h3>
+                  <p>Re-compresses pixels at controlled JPEG quality to spot spliced text regions.</p>
+                </div>
+              </div>
+              <div class="pipeline-item">
+                <div class="pipeline-step-num">03</div>
+                <div>
+                  <h3>Edge &amp; Software Signature Scan</h3>
+                  <p>Detects Laplacian sharpness jumps and editing software markers in file bytes.</p>
+                </div>
+              </div>
+              <div class="pipeline-item">
+                <div class="pipeline-step-num">04</div>
+                <div>
+                  <h3>Format &amp; Rule Validation</h3>
+                  <p>Checks Aadhaar, PAN, Passport, DL, and Marksheet structure for missing fields.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live 4-Column Session Summary Strip -->
+        <div class="hero-kpi-strip" aria-label="Live Session Summary">
+          <div class="kpi-cell">
+            <span class="kpi-label">Total Analyzed</span>
+            <span class="kpi-value tabular-nums" id="heroStatTotal">0</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Likely Genuine</span>
+            <span class="kpi-value kpi-genuine tabular-nums" id="heroStatGenuine">0</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Suspicious</span>
+            <span class="kpi-value kpi-suspicious tabular-nums" id="heroStatSuspicious">0</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Possibly Tampered</span>
+            <span class="kpi-value kpi-tampered tabular-nums" id="heroStatTampered">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: DOCUMENT VERIFICATION WORKSPACE
+         ========================================================= -->
+    <section id="verify" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Document Verification Workspace</h2>
+            <p class="section-subtitle">
+              Supported formats: PDF, JPG, JPEG, and PNG · Supported types: Aadhaar, PAN, Passport, Driving License, Marksheet, and General IDs
+            </p>
+          </div>
+        </div>
+
+        <div class="verify-grid">
+          <!-- LEFT COLUMN: Upload, Preview & Controls -->
+          <div class="workspace-card">
+            <div class="card-head">
+              <h3 class="card-title">1. Upload &amp; Configure Document</h3>
+              <span class="card-meta">Max recommended 15 MB</span>
+            </div>
+
+            <!-- Document Type Selector -->
+            <div class="form-group">
+              <label for="docTypeSelect" class="form-label">Expected Document Type</label>
+              <select id="docTypeSelect" class="form-select">
+                <option value="auto">Auto-Detect via OCR (Recommended)</option>
+                <option value="aadhaar">Aadhaar Card</option>
+                <option value="pan">PAN Card</option>
+                <option value="passport">Passport</option>
+                <option value="license">Driving License</option>
+                <option value="marksheet">Academic Marksheet</option>
+                <option value="other">Other Identity Document</option>
+              </select>
+            </div>
+
+            <!-- Drag & Drop Upload Zone -->
+            <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload document file">
+              <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                hidden
+              />
+              <svg class="upload-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <p class="drop-title">Drag and drop your document here</p>
+              <p class="drop-hint">PDF, JPG, JPEG, or PNG · Processed locally in your browser</p>
+              <button type="button" id="browseBtn" class="btn btn-secondary btn-sm">Choose File</button>
+            </div>
+
+            <!-- Quick Sample Test Cases for Teacher Demo -->
+            <div class="sample-bar">
+              <span class="sample-label">Or load a demo test document:</span>
+              <div class="sample-buttons">
+                <button type="button" id="samplePanBtn" class="btn btn-outline btn-xs">
+                  Clean PAN Sample
+                </button>
+                <button type="button" id="sampleMarksheetBtn" class="btn btn-outline btn-xs">
+                  Suspicious Marksheet
+                </button>
+                <button type="button" id="sampleAadhaarBtn" class="btn btn-outline btn-xs">
+                  Tampered Aadhaar Sample
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview Box -->
+            <div class="preview-wrapper">
+              <div id="previewEmpty" class="preview-empty">
+                <p>No document selected yet. Upload a file or choose a demo sample above.</p>
+              </div>
+
+              <div id="previewContainer" class="preview-container" hidden>
+                <div class="preview-canvas-wrap">
+                  <canvas id="previewImageCanvas" aria-label="Uploaded document preview"></canvas>
+                </div>
+
+                <div class="file-info-bar">
+                  <div class="file-info-text">
+                    <strong id="fileNameDisplay" class="file-name">document.png</strong>
+                    <span class="file-meta-line">
+                      <span id="fileSizeDisplay" class="tabular-nums">0 KB</span>
+                      <span aria-hidden="true">·</span>
+                      <span id="fileMetaDisplay" class="tabular-nums">0 × 0 px</span>
+                    </span>
+                  </div>
+                  <div class="file-actions">
+                    <button type="button" id="changeFileBtn" class="btn btn-outline btn-xs">Change</button>
+                    <button type="button" id="removeFileBtn" class="btn btn-danger-outline btn-xs">Remove</button>
+                  </div>
+                </div>
+
+                <button type="button" id="analyzeBtn" class="btn btn-primary btn-full">
+                  Run Forensic &amp; OCR Analysis
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Analysis Progress Panel -->
+            <div id="progressPanel" class="progress-panel" hidden>
+              <div class="progress-header">
+                <span id="progressStatusText">Initializing analysis...</span>
+                <span id="progressPercentText" class="tabular-nums">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="progressBarFill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Verification Results Dashboard -->
+          <div class="workspace-card result-card">
+            <div class="card-head">
+              <h3 class="card-title">2. Verification &amp; Forensic Report</h3>
+              <div class="result-export-actions">
+                <button type="button" id="downloadReportBtn" class="btn btn-outline btn-xs" disabled>
+                  Download Report
+                </button>
+                <button type="button" id="printReportBtn" class="btn btn-outline btn-xs" disabled>
+                  Print
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty State Before First Run -->
+            <div id="resultEmptyState" class="result-empty-state">
+              <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+                <line x1="9" y1="11" x2="13" y2="11" />
+              </svg>
+              <h4>Ready for Document Analysis</h4>
+              <p>
+                Upload an ID card, marksheet, or PDF on the left and click
+                <strong>Run Forensic &amp; OCR Analysis</strong> to view extracted text,
+                Error Level Analysis heatmaps, detected anomalies, and the risk score.
+              </p>
+            </div>
+
+            <!-- Populated Result Content -->
+            <div id="resultContent" class="result-content" hidden>
+              <!-- Status Banner & Risk Score Gauge -->
+              <div class="verdict-row">
+                <div id="statusBanner" class="status-banner status-genuine">
+                  <div id="statusIcon" class="status-icon" aria-hidden="true"></div>
+                  <div>
+                    <div class="status-kicker">Automated Screening Status</div>
+                    <h4 id="statusBadgeText" class="status-title">LIKELY GENUINE</h4>
+                    <p id="statusDescription" class="status-desc">
+                      No significant suspicious indicators found.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="risk-gauge-box">
+                  <svg class="risk-ring" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="risk-ring-bg" cx="50" cy="50" r="42" />
+                    <circle id="riskGaugeFill" class="risk-ring-fill" cx="50" cy="50" r="42" />
+                  </svg>
+                  <div class="risk-ring-center">
+                    <span id="riskScoreValue" class="risk-number tabular-nums">0</span>
+                    <span class="risk-max">/ 100</span>
+                  </div>
+                  <span id="riskScoreLabel" class="risk-caption">Risk Score</span>
+                </div>
+              </div>
+
+              <!-- Key Telemetry Metrics Grid -->
+              <div class="metrics-strip">
+                <div class="metric-item">
+                  <span class="metric-label">Document Type</span>
+                  <strong id="detectedTypeValue" class="metric-val">—</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">OCR Confidence</span>
+                  <strong id="ocrConfidenceValue" class="metric-val tabular-nums">—</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">ELA Spike Ratio</span>
+                  <strong id="elaVarianceValue" class="metric-val tabular-nums">—</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Editor Metadata</span>
+                  <strong id="fileSoftwareValue" class="metric-val">—</strong>
+                </div>
+              </div>
+
+              <!-- Suspicious Indicators & Checks List -->
+              <div class="findings-section">
+                <h4 class="sub-heading">Document Analysis Report &amp; Suspicious Elements</h4>
+                <ul id="findingsList" class="findings-list"></ul>
+              </div>
+
+              <!-- Inspection Tabs: Extracted OCR | ELA Heatmap | Edge & Noise Map -->
+              <div class="inspect-section">
+                <div class="inspect-tabs" role="tablist" aria-label="Forensic Inspection Views">
+                  <button
+                    type="button"
+                    class="inspect-tab active"
+                    data-tab="ocr"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Extracted OCR Info
+                  </button>
+                  <button
+                    type="button"
+                    class="inspect-tab"
+                    data-tab="ela"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Error Level Analysis (ELA)
+                  </button>
+                  <button
+                    type="button"
+                    class="inspect-tab"
+                    data-tab="edge"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Edge &amp; Noise Map
+                  </button>
+                </div>
+
+                <!-- Tab 1: Extracted OCR Information -->
+                <div id="tabPanelOcr" class="inspect-panel active" role="tabpanel">
+                  <div id="extractedFieldsGrid" class="extracted-fields-grid"></div>
+                  <div class="raw-ocr-header">
+                    <span>Raw Extracted Text</span>
+                    <button type="button" id="copyOcrBtn" class="btn btn-outline btn-xs">Copy Text</button>
+                  </div>
+                  <pre id="ocrRawText" class="ocr-raw-box"></pre>
+                </div>
+
+                <!-- Tab 2: ELA Canvas -->
+                <div id="tabPanelEla" class="inspect-panel" role="tabpanel" hidden>
+                  <p class="forensic-explain">
+                    <strong>How to read ELA:</strong> Unedited regions share uniform compression error.
+                    Bright glowing clusters isolated inside text boxes or photos can indicate post-capture editing or splicing.
+                  </p>
+                  <div class="forensic-canvas-box">
+                    <canvas id="elaCanvas"></canvas>
+                  </div>
+                  <p id="elaMetricsSummary" class="forensic-caption tabular-nums"></p>
+                </div>
+
+                <!-- Tab 3: Edge & Noise Canvas -->
+                <div id="tabPanelEdge" class="inspect-panel" role="tabpanel" hidden>
+                  <p class="forensic-explain">
+                    <strong>How to read Edge &amp; Noise Map:</strong> A Laplacian filter highlights pixel sharpness transitions.
+                    Abrupt sharpness mismatches or rectangular patch outlines suggest copy-pasted elements.
+                  </p>
+                  <div class="forensic-canvas-box">
+                    <canvas id="edgeCanvas"></canvas>
+                  </div>
+                  <p id="edgeMetricsSummary" class="forensic-caption tabular-nums"></p>
+                </div>
+              </div>
+
+              <!-- Explicit Screening Disclaimer inside Report -->
+              <p class="report-footnote">
+                Note: This report reflects automated client-side screening indicators (OCR patterns, Error Level Analysis,
+                and metadata heuristics). It is not proof of authenticity or forgery.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: HOW IT WORKS (5 Steps + Free AI Options)
+         ========================================================= -->
+    <section id="how-it-works" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">
+            Five transparent stages combining Optical Character Recognition, pixel forensics, and rule-based validation
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-badge">Step 01</span>
+            <h3>Upload a Document</h3>
+            <p>
+              Select a PDF, JPG, JPEG, or PNG file. Images are loaded onto an HTML5 Canvas, while PDFs are rendered to pixels using Mozilla PDF.js.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">Step 02</span>
+            <h3>Read via OCR</h3>
+            <p>
+              Tesseract.js runs Optical Character Recognition locally in the browser to extract text, word confidence scores, and bounding-box coordinates.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">Step 03</span>
+            <h3>Examine Visual &amp; Text Features</h3>
+            <p>
+              Algorithms compute JPEG Error Level Analysis (ELA), Laplacian high-pass edge variance, EXIF/XMP editing software signatures, and line-height uniformity.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">Step 04</span>
+            <h3>Identify Suspicious Indicators</h3>
+            <p>
+              Rule engines verify document-specific patterns (such as 12-digit Aadhaar or 10-character PAN regex), mandatory keywords, alignment jitter, and ELA spikes.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">Step 05</span>
+            <h3>Generate Analysis Report</h3>
+            <p>
+              Detected indicators are weighted into a transparent 0–100 Risk Score and classified as Likely Genuine, Suspicious, or Possibly Tampered.
+            </p>
+          </article>
+        </div>
+
+        <!-- Honest Explanation of Free AI & Official Verification Limitations -->
+        <div class="ai-options-card">
+          <div class="ai-options-header">
+            <h3>Why OCR Alone Cannot Prove Authenticity &amp; Free AI Integration Options</h3>
+          </div>
+          <div class="ai-options-grid">
+            <div>
+              <h4>Prototype Screening vs. Official Verification</h4>
+              <p>
+                Basic OCR only reads characters—it cannot confirm whether an ID number actually exists in government records.
+                To verify true legal authenticity, production systems connect to authorized issuers (such as DigiLocker, UIDAI, or NSDL APIs)
+                or verify digital cryptographic signatures (QR codes / PKI).
+              </p>
+            </div>
+            <div>
+              <h4>Free AI &amp; Open-Source Upgrades You Can Add</h4>
+              <ul class="clean-list">
+                <li><strong>Tesseract.js (Active Here):</strong> 100% free, offline-capable browser OCR with word bounding boxes.</li>
+                <li><strong>TensorFlow.js / ONNX Runtime Web:</strong> Free client-side deep learning to run pre-trained CNN tamper classifiers in JS.</li>
+                <li><strong>Google Gemini Free Tier / Hugging Face Inference:</strong> Free API tiers for multimodal vision inspection via a small proxy.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: ANALYSIS DASHBOARD (Session Statistics)
+         ========================================================= -->
+    <section id="dashboard" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <h2 class="section-title">Analysis Dashboard</h2>
+            <p class="section-subtitle">
+              Session statistics stored in browser sessionStorage · Resets when the browser tab closes or cleared manually
+            </p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn btn-outline btn-sm">
+            Clear Session Data
+          </button>
+        </div>
+
+        <!-- 4 Dashboard Statistic Cards -->
+        <div class="dash-stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Documents Analyzed</span>
+            <strong id="dashStatTotal" class="stat-number tabular-nums">0</strong>
+            <span class="stat-note">Current browser session</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Likely Genuine Documents</span>
+            <strong id="dashStatGenuine" class="stat-number text-genuine tabular-nums">0</strong>
+            <span class="stat-note">Risk score 0–29</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Suspicious Documents</span>
+            <strong id="dashStatSuspicious" class="stat-number text-suspicious tabular-nums">0</strong>
+            <span class="stat-note">Risk score 30–59</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Possibly Tampered Documents</span>
+            <strong id="dashStatTampered" class="stat-number text-tampered tabular-nums">0</strong>
+            <span class="stat-note">Risk score 60–100</span>
+          </div>
+        </div>
+
+        <!-- Distribution Bar + History Table -->
+        <div class="dashboard-lower-grid">
+          <div class="workspace-card">
+            <h3 class="card-title">Verification Outcome Distribution</h3>
+            <div class="dist-bars">
+              <div class="dist-row">
+                <div class="dist-row-head">
+                  <span>Likely Genuine</span>
+                  <span id="barGenuinePct" class="tabular-nums">0%</span>
+                </div>
+                <div class="dist-track">
+                  <div id="barGenuine" class="dist-fill fill-genuine" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="dist-row">
+                <div class="dist-row-head">
+                  <span>Suspicious</span>
+                  <span id="barSuspiciousPct" class="tabular-nums">0%</span>
+                </div>
+                <div class="dist-track">
+                  <div id="barSuspicious" class="dist-fill fill-suspicious" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="dist-row">
+                <div class="dist-row-head">
+                  <span>Possibly Tampered</span>
+                  <span id="barTamperedPct" class="tabular-nums">0%</span>
+                </div>
+                <div class="dist-track">
+                  <div id="barTampered" class="dist-fill fill-tampered" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workspace-card table-card">
+            <h3 class="card-title">Recent Session Analysis Log</h3>
+            <div class="table-scroll">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>File Name</th>
+                    <th>Document Type</th>
+                    <th class="num-col">Risk Score</th>
+                    <th>Status</th>
+                    <th class="num-col">Time</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <tr id="historyEmptyRow">
+                    <td colspan="5" class="empty-table-cell">
+                      No documents analyzed in this session yet. Run an analysis above to populate logs.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: ABOUT PROJECT
+         ========================================================= -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">About This Project</h2>
+          <p class="section-subtitle">
+            Designed as an accessible, transparent college mini-project using pure frontend web technologies
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>Project Objectives</h3>
+            <p>
+              Digital document forgery is an increasing challenge in college admissions, KYC onboarding, and HR screening.
+              This mini-project demonstrates how client-side OCR and image forensic techniques can automatically flag suspicious
+              documents for human review without requiring expensive backend servers.
+            </p>
+          </article>
+          <article class="about-card">
+            <h3>Core Technology Stack</h3>
+            <p>
+              Built strictly with semantic <strong>HTML5</strong>, modern responsive <strong>CSS3</strong>, and modular
+              <strong>Vanilla JavaScript</strong>. Uses two free, open-source CDN libraries: <strong>Tesseract.js</strong> for
+              OCR and <strong>PDF.js</strong> for PDF rasterization, plus HTML5 Canvas pixel manipulation for ELA and edge maps.
+            </p>
+          </article>
+          <article class="about-card">
+            <h3>Limitations &amp; Ethics</h3>
+            <p>
+              All processing runs locally in the user's browser so sensitive documents are never sent to external servers.
+              Because no authoritative government database is queried, this tool serves strictly as an educational prototype
+              and preliminary visual/structural screening aid.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: CONTACT
+         ========================================================= -->
+    <section id="contact" class="section-block section-tinted">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <h2 class="section-title">Contact &amp; Project Inquiry</h2>
+            <p class="section-subtitle">
+              Have questions about the forensic algorithms, sample datasets, or academic documentation? Send a message below.
+            </p>
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <span class="contact-detail-label">Project Category</span>
+                <strong>Computer Science Mini-Project (Document Forensics &amp; OCR)</strong>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-label">Architecture</span>
+                <strong>100% Client-Side HTML, CSS &amp; Vanilla JavaScript</strong>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-label">Privacy Model</span>
+                <strong>Zero Server Storage · Browser Session Only</strong>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="workspace-card contact-form" novalidate>
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="contactName" class="form-label">Full Name</label>
+                <input type="text" id="contactName" class="form-input" placeholder="e.g., Priya Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">Email Address</label>
+                <input type="email" id="contactEmail" class="form-input" placeholder="e.g., priya@college.edu" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject" class="form-label">Subject</label>
+              <input type="text" id="contactSubject" class="form-input" placeholder="Project Demo / Algorithm Question" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage" class="form-label">Message</label>
+              <textarea id="contactMessage" rows="4" class="form-input" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p id="contactFeedback" class="contact-feedback" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong>DocuVerify</strong> · AI-Based Fake Document Detection &amp; Verification System (Academic Prototype)
+      </p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#verify">Verify</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#dashboard">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

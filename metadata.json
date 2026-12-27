@@ -1,0 +1,6 @@
+{
+  "name": "DocuVerify — AI Fake Document Detection System",
+  "description": "College mini-project prototype for automated document OCR extraction, Error Level Analysis (ELA), and heuristic tampering screening using HTML, CSS, and Vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
